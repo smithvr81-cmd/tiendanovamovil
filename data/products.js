@@ -610,5 +610,47 @@ export const products = [
     "priceVerified": false,
     "priceCheckedAt": "2026-10-31",
     "imageSourceUrl": "https://in-exstatic-vivofs.vivo.com/gdHFRinHEMrj3yPG/Picture_library/1776841080309/zip/img/pc1.jpg"
+  },
+  {
+    "id": 2026110701,
+    "name": "UGREEN Nexode Uno Robot 65W GaN",
+    "category": "Accesorios",
+    "brand": "UGREEN",
+    "condition": "Nuevo",
+    "price": 215,
+    "oldPrice": null,
+    "badge": "Nova Tech · Cotizar",
+    "image": "/products/photo-pending.svg",
+    "specs": [
+      "Cargador GaN de hasta 65 W",
+      "Pantalla LED con expresiones animadas",
+      "2 puertos USB-C y 1 USB-A; potencia compartida según uso"
+    ],
+    "stock": null,
+    "priceVerified": true,
+    "priceCheckedAt": "2026-11-07",
+    "sourceUrl": "https://micompra.pe/products/cargador-ugreen-uno-robot-65w-gan-negro",
+    "shippingProvider": "Shalom"
+  },
+  {
+    "id": 2026110702,
+    "name": "MEMO CX12 cooler refrigerante para celular",
+    "category": "Accesorios",
+    "brand": "MEMO",
+    "condition": "Nuevo",
+    "price": 197.9,
+    "oldPrice": null,
+    "badge": "Nova Gaming · Cotizar",
+    "image": "/products/photo-pending.svg",
+    "specs": [
+      "Refrigeración termoeléctrica para smartphone",
+      "Fijación magnética; verificar compatibilidad con el equipo",
+      "Pantalla de temperatura y batería desmontable según versión"
+    ],
+    "stock": null,
+    "priceVerified": true,
+    "priceCheckedAt": "2026-11-07",
+    "sourceUrl": "https://www.mercadolibre.com.pe/ventilador-celular-memo-cx12-gaming-con-bateria-magnetica/up/MPEU5366461331",
+    "shippingProvider": "Shalom"
   }
 ];
