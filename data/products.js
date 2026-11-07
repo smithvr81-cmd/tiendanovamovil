@@ -617,7 +617,7 @@ export const products = [
     "category": "Accesorios",
     "brand": "UGREEN",
     "condition": "Nuevo",
-    "price": 215,
+    "price": null,
     "oldPrice": null,
     "badge": "Nova Tech · Cotizar",
     "image": "/products/photo-pending.svg",
@@ -627,7 +627,7 @@ export const products = [
       "2 puertos USB-C y 1 USB-A; potencia compartida según uso"
     ],
     "stock": null,
-    "priceVerified": true,
+    "priceVerified": false,
     "priceCheckedAt": "2026-11-07",
     "sourceUrl": "https://micompra.pe/products/cargador-ugreen-uno-robot-65w-gan-negro",
     "shippingProvider": "Shalom"
@@ -638,7 +638,7 @@ export const products = [
     "category": "Accesorios",
     "brand": "MEMO",
     "condition": "Nuevo",
-    "price": 197.9,
+    "price": null,
     "oldPrice": null,
     "badge": "Nova Gaming · Cotizar",
     "image": "/products/photo-pending.svg",
@@ -648,7 +648,7 @@ export const products = [
       "Pantalla de temperatura y batería desmontable según versión"
     ],
     "stock": null,
-    "priceVerified": true,
+    "priceVerified": false,
     "priceCheckedAt": "2026-11-07",
     "sourceUrl": "https://www.mercadolibre.com.pe/ventilador-celular-memo-cx12-gaming-con-bateria-magnetica/up/MPEU5366461331",
     "shippingProvider": "Shalom"
