@@ -620,7 +620,8 @@ export const products = [
     "price": null,
     "oldPrice": null,
     "badge": "Nova Tech · Cotizar",
-    "image": "/products/photo-pending.svg",
+    "image": "https://www.ugreen.com/cdn/shop/files/c4013c0be31a8da6bd9722defcff12bb.png?v=1769584375",
+    "imageSourceUrl": "https://www.ugreen.com/cdn/shop/files/c4013c0be31a8da6bd9722defcff12bb.png?v=1769584375",
     "specs": [
       "Cargador GaN de hasta 65 W",
       "Pantalla LED con expresiones animadas",
@@ -641,7 +642,8 @@ export const products = [
     "price": null,
     "oldPrice": null,
     "badge": "Nova Gaming · Cotizar",
-    "image": "/products/photo-pending.svg",
+    "image": "https://media.falabella.com/falabellaPE/149563848_07/w%3D1500%2Ch%3D1500%2Cfit%3Dcover",
+    "imageSourceUrl": "https://media.falabella.com/falabellaPE/149563848_07/w%3D1500%2Ch%3D1500%2Cfit%3Dcover",
     "specs": [
       "Refrigeración termoeléctrica para smartphone",
       "Fijación magnética; verificar compatibilidad con el equipo",
