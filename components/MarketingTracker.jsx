@@ -7,6 +7,8 @@ const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || '';
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || '';
 const ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || 'AW-18345503163';
 const ADS_WHATSAPP_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_WHATSAPP_LABEL || 'KUGKCN7NrN4cELvT6KtE';
+// A separate, secondary Ads action may be configured after its exact label is verified.
+const ADS_HANDOFF_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_HANDOFF_LABEL || '';
 const ADS_LEAD_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL || ADS_WHATSAPP_LABEL;
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
@@ -108,8 +110,7 @@ export default function MarketingTracker() {
     window.dataLayer.push({ event: 'campaign_attribution', ...attribution });
 
     const originalGtag = typeof window.gtag === 'function' ? window.gtag : null;
-    const originalOpen = window.open.bind(window);
-    let lastWhatsappAt = 0;
+    const handedOffLeadIds = new Set();
     const lastConversionAt = new Map();
     const convertedLeadIds = new Set();
 
@@ -123,44 +124,34 @@ export default function MarketingTracker() {
       gtag('event', 'conversion', {
         send_to: `${ADS_ID}/${label}`,
         ...(details.lead_id ? { transaction_id: details.lead_id } : {}),
-        value: Number(details.value || 1),
-        currency: details.currency || 'PEN'
+        value: Number(details.value ?? 1),
+        currency: details.currency || 'PEN',
+        transport_type: 'beacon'
       });
     };
 
-    const fireWhatsappConversion = (details = {}) => {
-      lastWhatsappAt = Date.now();
-      const attrs = getAttribution();
+    const fireWhatsappHandoff = (details = {}) => {
+      if (details.test_mode || !details.lead_id) return;
+      if (localStorage.getItem('tnm_analytics_consent') !== 'accepted') return;
+      if (handedOffLeadIds.has(details.lead_id)) return;
+      handedOffLeadIds.add(details.lead_id);
       const payload = {
-        event_category: 'conversion',
-        event_label: details.event_label || details.label || details.source || 'whatsapp',
-        // WhatsApp text contains contact details; never send its query to analytics.
-        link_url: String(details.link_url || '').split('?')[0].split('#')[0],
-        page_location: window.location.href,
-        value: Number(details.value || 1),
-        currency: details.currency || 'PEN',
-        ...attrs
+        lead_id: details.lead_id,
+        event_category: 'engagement',
+        event_label: details.event_label || 'whatsapp_handoff',
+        handoff_method: details.handoff_method || 'manual_link',
+        // Do not send the customer's name, phone, message or URL query to analytics.
+        link_url: 'https://wa.me/51935748390',
+        page_location: window.location.origin + window.location.pathname,
+        transport_type: 'beacon'
       };
-
-      window.dataLayer.push({ event: 'whatsapp_click', ...payload });
-
-      if (originalGtag) {
-        originalGtag('event', 'whatsapp_click', payload);
-        originalGtag('event', 'contact', {
-          method: 'WhatsApp',
-          value: payload.value,
-          currency: payload.currency,
-          ...attrs
-        });
-        // An opening of WhatsApp is an interaction, not a saved lead.
-      }
-
-      if (typeof window.fbq === 'function') {
-        window.fbq('track', 'Contact', {
-          content_name: payload.event_label,
-          currency: payload.currency,
-          value: Number(details.value || 0)
-        });
+      window.dataLayer.push({ event: 'whatsapp_handoff', ...payload });
+      const gtag = originalGtag || window.gtag;
+      if (gtag) gtag('event', 'whatsapp_handoff', payload);
+      // This is only a request to open WhatsApp, never a received message or lead.
+      // Keep it separate from the existing saved-form conversion and bidding goal.
+      if (ADS_HANDOFF_LABEL && ADS_HANDOFF_LABEL !== ADS_LEAD_LABEL) {
+        fireAdsConversion(ADS_HANDOFF_LABEL, { lead_id: `wa-${details.lead_id}`, value: 0 });
       }
     };
 
@@ -180,7 +171,7 @@ export default function MarketingTracker() {
         event_category: 'conversion',
         event_label: details.event_label || 'purchase_form_submit',
         page_location: window.location.href,
-        value: Number(details.value || 1),
+        value: Number(details.value ?? 1),
         currency: details.currency || 'PEN',
         ...attrs
       };
@@ -207,20 +198,6 @@ export default function MarketingTracker() {
           const eventName = args[1];
           const details = args[2] || {};
 
-          if (eventName === 'whatsapp_click') {
-            lastWhatsappAt = Date.now();
-            const payload = { ...details, ...getAttribution() };
-            window.dataLayer.push({ event: 'whatsapp_click', ...payload });
-            originalGtag('event', 'contact', {
-              method: 'WhatsApp',
-              value: Number(details.value || 1),
-              currency: details.currency || 'PEN',
-              ...getAttribution()
-            });
-            // Keep clicks observable without counting them as saved contacts.
-            if (typeof window.fbq === 'function') window.fbq('track', 'Contact');
-          }
-
           if (eventName === 'lead_saved') {
             fireLeadConversion(details);
           }
@@ -241,26 +218,20 @@ export default function MarketingTracker() {
       };
     }
 
-    window.open = function patchedOpen(url, ...args) {
-      const href = typeof url === 'string' ? url : String(url || '');
-      if ((href.includes('wa.me/') || href.includes('whatsapp.com/')) && Date.now() - lastWhatsappAt > 800) {
-        fireWhatsappConversion({ source: 'whatsapp_programmatic', link_url: href });
-      }
-      return originalOpen(url, ...args);
-    };
-
     const onConsent = (event) => {
       if (event.detail === 'accepted') enableMarketingScripts();
       if (event.detail === 'rejected') denyMarketingScripts();
     };
     const onLeadSaved = (event) => fireLeadConversion(event.detail || {});
+    const onHandoff = event => fireWhatsappHandoff(event.detail || {});
+    window.addEventListener('tnm-whatsapp-handoff', onHandoff);
     window.addEventListener('tnm-lead-saved', onLeadSaved);
     window.addEventListener('tnm-consent-changed', onConsent);
 
     return () => {
       window.removeEventListener('tnm-lead-saved', onLeadSaved);
       window.removeEventListener('tnm-consent-changed', onConsent);
-      window.open = originalOpen;
+      window.removeEventListener('tnm-whatsapp-handoff', onHandoff);
       if (originalGtag) window.gtag = originalGtag;
     };
   }, []);

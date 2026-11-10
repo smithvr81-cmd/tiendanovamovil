@@ -72,6 +72,11 @@ export async function POST(request) {
     if (!quote || !quote[1].trim() || !quote[2].trim() || /\[ciudad\]/i.test(quote[2])) {
       return NextResponse.json({ ok: false, saved: false, error: 'missing_city_or_interest' }, { status: 400 });
     }
+    // Catch obvious autofill mistakes without rejecting legitimate names or cities.
+    const emailOnly = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if ([lead.name, quote[1].trim(), quote[2].trim()].some(value => emailOnly.test(value))) {
+      return NextResponse.json({ ok: false, saved: false, error: 'invalid_contact_details' }, { status: 400 });
+    }
     const result = await sendToSheets(lead);
 
     // The client must not announce success or continue until saved is confirmed.

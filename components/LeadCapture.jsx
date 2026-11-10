@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { whatsappHandoff } from '../lib/whatsappHandoff.mjs';
 import { submitLeadOnce } from '../lib/leadSubmission.mjs';
 
 function getAttribution() {
@@ -23,6 +24,7 @@ function normalizePeruPhone(value) {
 
 function setGoogleUserData(phone) {
   const phoneNumber = normalizePeruPhone(phone);
+  try { if (localStorage.getItem('tnm_analytics_consent') !== 'accepted') return; } catch { return; }
   if (!phoneNumber || typeof window.gtag !== 'function') return;
   window.gtag('set', 'user_data', { phone_number: phoneNumber });
   window.dataLayer = window.dataLayer || [];
@@ -82,6 +84,10 @@ export default function LeadCapture() {
       try {
         const result = await submitLeadOnce(payload);
         if (!result.saved) {
+          if (result.error === 'invalid_contact_details') {
+            status.textContent = 'Revisa nombre, ciudad y modelo: no escribas un correo en esos campos. No se guardó la consulta; corrige los datos y vuelve a continuar.';
+            return;
+          }
           status.textContent = 'No pudimos confirmar el guardado. Tus datos siguen aquí. No repetiremos este envío para evitar duplicados; el guardado queda pendiente.';
           return;
         }
@@ -93,6 +99,7 @@ export default function LeadCapture() {
         const url = 'https://wa.me/51935748390?text=' + encodeURIComponent(message);
         const link = document.createElement('a');
         link.dataset.leadCapture = 'continuation';
+        link.dataset.leadId = result.lead_id;
         link.href = url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
@@ -101,7 +108,7 @@ export default function LeadCapture() {
         form.appendChild(link);
         status.textContent = 'Solicitud guardada. En WhatsApp, toca Enviar. Si no se abrió, usa el enlace.';
         window.dispatchEvent(new CustomEvent('tnm-whatsapp-ready', { detail: {} }));
-        try { window.open(url, '_blank', 'noopener,noreferrer'); } catch {}
+        try { whatsappHandoff(url, { lead_id: result.lead_id, event_label: 'contact_form' }); } catch {}
       } catch {
         status.textContent = 'No pudimos confirmar el guardado. Conservamos tus datos; no abrimos WhatsApp ni repetimos el envío.';
       } finally {

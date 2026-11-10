@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { whatsappHandoff } from '../lib/whatsappHandoff.mjs';
 import styles from '../app/ofertas-provincia/provincia.module.css';
 
 export default function ProvinceQuote({ products }) {
@@ -11,6 +12,7 @@ export default function ProvinceQuote({ products }) {
   const [verification, setVerification] = useState(null);
   const [whatsappLink, setWhatsappLink] = useState('');
   const submitting = useRef(false);
+  const savedLeadId = useRef('');
   const selected = products.find(p => p.name === product);
   useEffect(() => {
     const selectFromHash = () => {
@@ -66,16 +68,17 @@ export default function ProvinceQuote({ products }) {
       });
       const result = await response.json();
       duplicate = result.duplicate === true;
-      rejectedBeforeWrite = response.status === 400 && ['missing_required_fields', 'invalid_phone', 'missing_city_or_interest'].includes(result.error);
+      rejectedBeforeWrite = response.status === 400 && ['missing_required_fields', 'invalid_phone', 'missing_city_or_interest', 'invalid_contact_details'].includes(result.error);
       saved = response.ok && result.ok === true && result.saved === true;
     } catch {}
     if (saved) {
       if (!duplicate) window.dispatchEvent(new CustomEvent('tnm-lead-saved', {detail:{event_label:'province_quote',method:'WhatsApp',lead_id:leadId,test_mode:isTest}}));
       if (!isTest) {
+        savedLeadId.current = leadId;
         setWhatsappLink(whatsappUrl);
-        // A manual link remains available if the browser blocks this delayed popup.
+        // Keep a manual continuation if navigation is interrupted.
         window.dispatchEvent(new CustomEvent('tnm-whatsapp-ready', { detail: {} }));
-        try { window.open(whatsappUrl, '_blank', 'noopener,noreferrer'); } catch {}
+        try { whatsappHandoff(whatsappUrl, { lead_id: leadId, event_label: 'province_quote' }); } catch {}
       }
       setSubmitted(true);
       if (isTest) setVerification({ leadId, destination: '51935748390', saved: true });
@@ -102,7 +105,7 @@ export default function ProvinceQuote({ products }) {
     <p className={styles.formNote}>1. Completa y guarda tu solicitud. 2. En WhatsApp, toca Enviar. Abrir WhatsApp no envía el mensaje automáticamente.</p>
     <button className={styles.primary} type="submit" disabled={saving || submitted}>{saving ? 'Guardando solicitud…' : submitted ? (whatsappLink || verification?.saved ? 'Solicitud guardada' : 'Guardado no confirmado') : 'Guardar y abrir WhatsApp →'}</button>
     <p role="status" data-testid="lead-status" data-saved={verification?.saved ? "true" : undefined} data-lead-id={verification?.leadId} data-whatsapp-destination={verification?.destination} className={styles.formNote}>{status}</p>
-    {submitted && whatsappLink && <a className={`${styles.primary} ${styles.whatsappFallback}`} data-lead-capture="continuation" href={whatsappLink} target="_blank" rel="noopener noreferrer">Abrir WhatsApp y enviar mi mensaje →</a>}
+    {submitted && whatsappLink && <a className={`${styles.primary} ${styles.whatsappFallback}`} data-lead-capture="continuation" data-lead-id={savedLeadId.current} href={whatsappLink} target="_blank" rel="noopener noreferrer">Abrir WhatsApp y enviar mi mensaje →</a>}
   </form></div>;
 }
 

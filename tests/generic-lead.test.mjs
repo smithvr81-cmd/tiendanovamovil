@@ -69,12 +69,12 @@ function gate({ fields = {}, saved = true, resultImpl, message = 'Hola, me inter
   const url = 'https://wa.me/51935748390?text=' + encodeURIComponent(message);
   const context = { URL, Date, useState: initial => { const i = hook++; return [i === 0 ? url : initial, value => { state[i] = value; }]; }, useRef: current => ({ current }), useEffect: fn => fn(),
     FormData: class { get(key) { return values[key]; } }, CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init.detail; } },
-    window: { addEventListener() {}, removeEventListener() {}, location: { href: 'https://example.test/' }, open: (...args) => { if (blockedPopup) throw Error('popup blocked'); opened.push(args); }, dispatchEvent: e => events.push(e) },
+    window: { addEventListener() {}, removeEventListener() {}, location: { href: 'https://example.test/', assign: url => { if (blockedPopup) throw Error('navigation blocked'); opened.push([url]); } }, open: (...args) => { if (blockedPopup) throw Error('popup blocked'); opened.push(args); }, dispatchEvent: e => { if (e.type === 'tnm-lead-saved') events.push(e); } },
     document: { referrer: '', addEventListener() {}, removeEventListener() {} }, localStorage: { getItem: () => JSON.stringify(attrs) },
     submitLeadOnce: async payload => { calls.push(payload); return resultImpl ? resultImpl(payload) : { saved, lead_id: 'mock-stable-id' }; }, suggestedInterest: helper().suggestedInterest, cartInquiryContext: helper().cartInquiryContext
   };
   const source = read('components/WhatsAppLeadGate.jsx').replace(/^import .*;$/gm, '').replace('export default function WhatsAppLeadGate', 'function WhatsAppLeadGate').split('  if (!pendingUrl) return null;')[0] + '\nreturn { submit, close }; }\nglobalThis.gate = WhatsAppLeadGate();';
-  vm.createContext(context); vm.runInContext(source, context);
+  vm.createContext(context); vm.runInContext(read('lib/whatsappHandoff.mjs').replaceAll('export ', '') + '\n' + source, context);
   return { submit: () => context.gate.submit({ preventDefault() {}, currentTarget: {} }), close: context.gate.close, calls, opened, events, state };
 }
 test('generic gate submits required city/model, optional budget and matching enriched WhatsApp', async () => {
@@ -126,3 +126,7 @@ test('helper propagates durable duplicate marker without inventing a new convers
 test('gate never opens WhatsApp while storage is still pending',async()=>{let resolve;const g=gate({resultImpl:()=>new Promise(r=>resolve=r)});const request=g.submit();assert.equal(g.opened.length,0);assert.equal(g.events.length,0);resolve({saved:true,lead_id:'confirmed'});await request;assert.equal(g.opened.length,1);});
 test('gate rejected storage promise retains error and never opens WhatsApp',async()=>{const g=gate({resultImpl:async()=>{throw Error('synthetic failure');}});await g.submit();assert.equal(g.opened.length,0);assert.equal(g.events.length,0);assert.equal(g.state[1],'error');assert.equal(g.state[3],undefined);});
 test('homepage old handler cannot bypass confirmed storage flow',()=>{const source=read('app/page.js');const handler=source.match(/const submitLead=e=>[^\n]+/)[0];assert.doesNotMatch(handler,/window\.open|sendEvent/);assert.match(read('components/LeadCapture.jsx'),/event\.stopImmediatePropagation\(\)/);});
+
+test('dynamic catalog product is preselected instead of generic recommendation',()=>{assert.equal(helper().suggestedInterest('Hola, quiero información sobre UGREEN Uno 65W'),'UGREEN Uno 65W');});
+test('explicit autofill rejection asks to correct data without claiming uncertain storage',async()=>{const g=gate({resultImpl:async()=>({saved:false,error:'invalid_contact_details'})});await g.submit();assert.match(g.state[2],/No se guardó/);assert.match(g.state[2],/corrige los datos/);assert.equal(g.opened.length,0);assert.equal(g.events.length,0);});
+test('home form has explicit correction message for definitive invalid contact rejection',()=>{assert.match(read('components/LeadCapture.jsx'),/result.error === 'invalid_contact_details'/);assert.match(read('components/LeadCapture.jsx'),/No se guardó la consulta; corrige los datos/);});

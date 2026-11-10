@@ -11,8 +11,10 @@ Tienda de tecnología desarrollada con Next.js y preparada para Vercel.
 - Etiqueta base de Google Ads `AW-18345503163`.
 - Consent Mode para analítica y publicidad.
 - Captura de atribución: UTM, `gclid`, `gbraid`, `wbraid` y `fbclid`.
-- Eventos `whatsapp_click`, `contact`, `purchase_form_submit`, `generate_lead` y `add_to_cart`.
-- Conversión directa de WhatsApp en Google Ads cuando se configura `NEXT_PUBLIC_GOOGLE_ADS_WHATSAPP_LABEL`.
+- Eventos separados `whatsapp_cta_click` (botón inicial), `generate_lead` / `lead_saved` (formulario guardado) y `whatsapp_handoff` (intento de navegar hacia WhatsApp). Ninguno acredita mensaje recibido ni venta.
+- Navegación a WhatsApp en la misma pestaña después del guardado, para evitar ventanas emergentes bloqueadas.
+- La etiqueta histórica `NEXT_PUBLIC_GOOGLE_ADS_WHATSAPP_LABEL` se conserva como respaldo de la conversión de formulario guardado; NO mide chats recibidos.
+- `NEXT_PUBLIC_GOOGLE_ADS_HANDOFF_LABEL` permite una acción distinta y secundaria para el paso a WhatsApp. Sin etiqueta verificada ni GA4/GTM conectado, este evento queda disponible en dataLayer pero no produce un informe agregado nuevo.
 - Conversión directa del formulario en Google Ads cuando se configura `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL`.
 - Integraciones opcionales con GA4, Google Tag Manager y Meta Pixel mediante variables de entorno.
 - Diseño responsive.
@@ -27,7 +29,7 @@ Usa `.env.example` como referencia. En Vercel configura las variables públicas 
 Las dos variables más importantes para las conversiones directas de Google Ads son:
 
 ```text
-NEXT_PUBLIC_GOOGLE_ADS_WHATSAPP_LABEL=<label de la acción WhatsApp>
+NEXT_PUBLIC_GOOGLE_ADS_HANDOFF_LABEL=<label de acción secundaria Paso a WhatsApp>
 NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL=<label de la acción formulario>
 ```
 
