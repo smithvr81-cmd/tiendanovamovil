@@ -488,6 +488,162 @@
       "ai_generated": true,
       "request_id": "5ecba1244ebe4941bf85f0cdf94507d6",
       "job_id": "8f3070eef33c46e2aa5013be3aa24129"
+    },
+    "1kzM-DWj7Tu9_yN3oUB3V0cLkf7rtZ8rS": {
+      "name": "UGREEN 65W.mp4",
+      "drive_id": "1kzM-DWj7Tu9_yN3oUB3V0cLkf7rtZ8rS",
+      "status": "completed",
+      "request_id": "705f30d4f7334637a3d97516f12d8e87",
+      "job_id": "53fce0ccb17f412ebb3f80f6564c5e65",
+      "requested_platforms": [
+        "facebook",
+        "instagram",
+        "tiktok"
+      ],
+      "published_platforms": [
+        "facebook",
+        "instagram",
+        "tiktok"
+      ],
+      "results": [
+        {
+          "platform": "facebook",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.facebook.com/reel/1859584951886497",
+          "platform_post_id": "1859584951886497",
+          "upload_timestamp": "2026-11-10T19:56:39.608Z",
+          "error_message": null,
+          "error_code": null
+        },
+        {
+          "platform": "instagram",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.instagram.com/reel/DfktUhAjd0c/",
+          "platform_post_id": "18487094491117012",
+          "upload_timestamp": "2026-11-10T19:57:09.083Z",
+          "error_message": null,
+          "error_code": null
+        },
+        {
+          "platform": "tiktok",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.tiktok.com/@tiendanovamovil1/video/7706634139130252551",
+          "platform_post_id": "7706634139130252551",
+          "upload_timestamp": "2026-11-10T19:57:13.751Z",
+          "error_message": null,
+          "error_code": null
+        }
+      ],
+      "last_update": "2026-11-11T00:37:06.397Z",
+      "reconciled_from": "Upload-Post completed request and history; exact Drive filename/model and media size match",
+      "notes": "Existing request covered Facebook, Instagram and TikTok only. YouTube not part of this request; no new upload performed. Source filename lacks PUBLICAR_ prefix."
+    },
+    "1zyy8RKgzveaGuVmruDr696hqdYu0d_2Q": {
+      "name": "UGREEN 65W 2.mp4",
+      "drive_id": "1zyy8RKgzveaGuVmruDr696hqdYu0d_2Q",
+      "status": "completed",
+      "request_id": "3322f91f808f411a9e6f8711cf6b985d",
+      "job_id": "694de225b2bd4c86897842555f103e2c",
+      "requested_platforms": [
+        "facebook",
+        "instagram",
+        "tiktok"
+      ],
+      "published_platforms": [
+        "facebook",
+        "instagram",
+        "tiktok"
+      ],
+      "results": [
+        {
+          "platform": "facebook",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.facebook.com/reel/1463208085741803",
+          "platform_post_id": "1463208085741803",
+          "upload_timestamp": "2026-11-10T19:56:59.381Z",
+          "error_message": null,
+          "error_code": null
+        },
+        {
+          "platform": "instagram",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.instagram.com/reel/DfktW76j5Cq/",
+          "platform_post_id": "18164015512506679",
+          "upload_timestamp": "2026-11-10T19:57:27.712Z",
+          "error_message": null,
+          "error_code": null
+        },
+        {
+          "platform": "tiktok",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.tiktok.com/@tiendanovamovil1/video/7706634226543709460",
+          "platform_post_id": "7706634226543709460",
+          "upload_timestamp": "2026-11-10T19:57:33.763Z",
+          "error_message": null,
+          "error_code": null
+        }
+      ],
+      "last_update": "2026-11-11T00:37:06.397Z",
+      "reconciled_from": "Upload-Post completed request and history; exact Drive filename/model and media size match",
+      "notes": "Existing request covered Facebook, Instagram and TikTok only. YouTube not part of this request; no new upload performed. Source filename lacks PUBLICAR_ prefix."
+    },
+    "1OrpCsJCZNquzpQWB65cKeKnopvplZDFV": {
+      "name": "UGREEN 65W 3.mp4",
+      "drive_id": "1OrpCsJCZNquzpQWB65cKeKnopvplZDFV",
+      "status": "completed",
+      "request_id": "faa0884b183446be8691051b1a274a82",
+      "job_id": "d0c1c5c60d5d4995a9888955e75eeac9",
+      "requested_platforms": [
+        "facebook",
+        "instagram",
+        "tiktok"
+      ],
+      "published_platforms": [
+        "facebook",
+        "instagram",
+        "tiktok"
+      ],
+      "results": [
+        {
+          "platform": "facebook",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.facebook.com/reel/1442209938115959",
+          "platform_post_id": "1442209938115959",
+          "upload_timestamp": "2026-11-10T19:57:05.447Z",
+          "error_message": null,
+          "error_code": null
+        },
+        {
+          "platform": "instagram",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.instagram.com/reel/DfktXogmFdT/",
+          "platform_post_id": "17956860273038149",
+          "upload_timestamp": "2026-11-10T19:57:31.403Z",
+          "error_message": null,
+          "error_code": null
+        },
+        {
+          "platform": "tiktok",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.tiktok.com/@tiendanovamovil1/video/7706634286673218837",
+          "platform_post_id": "7706634286673218837",
+          "upload_timestamp": "2026-11-10T19:58:09.900Z",
+          "error_message": null,
+          "error_code": null
+        }
+      ],
+      "last_update": "2026-11-11T00:37:06.397Z",
+      "reconciled_from": "Upload-Post completed request and history; exact Drive filename/model and media size match",
+      "notes": "Existing request covered Facebook, Instagram and TikTok only. YouTube not part of this request; no new upload performed. Source filename lacks PUBLICAR_ prefix."
     }
   },
   "automation": {
