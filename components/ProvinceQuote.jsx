@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { whatsappHandoff } from '../lib/whatsappHandoff.mjs';
 import styles from '../app/ofertas-provincia/provincia.module.css';
 
-export default function ProvinceQuote({ products }) {
+export default function ProvinceQuote({ products, accessory = false }) {
   const [product, setProduct] = useState(products[0]?.name || 'Quiero una recomendación');
   const [city, setCity] = useState('');
   const [status, setStatus] = useState('');
@@ -44,7 +44,8 @@ export default function ProvinceQuote({ products }) {
     submitting.current = true;
     setSaving(true);
     const price = selected?.priceVerified ? 'Precio del equipo: S/ ' + selected.price + '. Envío aparte.\n' : '';
-    const message = 'Hola Tienda Móvil. Quiero cotizar un celular con envío a provincia.\nNombre: ' + name + '\nTeléfono: ' + phone + '\nEquipo: ' + product + '\n' + price + 'Ciudad / provincia: ' + city.trim() + '\nPor favor confirmen versión, stock, garantía, forma de pago, costo y plazo de envío por Shalom.';
+    const greeting = accessory ? 'Hola Tienda Nova Móvil. Quiero cotizar el THANKO Pocket con envío a provincia.' : 'Hola Tienda Móvil. Quiero cotizar un celular con envío a provincia.';
+    const message = greeting + '\nNombre: ' + name + '\nTeléfono: ' + phone + '\nEquipo: ' + product + '\n' + price + 'Ciudad / provincia: ' + city.trim() + '\nPor favor confirmen versión, stock, garantía, forma de pago, costo y plazo de envío por Shalom.';
     const isTest = /^PRUEBA NO CONTACTAR\b/i.test(name) && phone === '999999999';
     const leadId = crypto.randomUUID();
     const whatsappUrl = 'https://wa.me/51935748390?text=' + encodeURIComponent(message);
@@ -54,7 +55,7 @@ export default function ProvinceQuote({ products }) {
       ...(isTest ? {} : attrs), name, phone, lead_id: leadId,
       interest: product + ' | Destino: ' + city.trim(),
       budget: selected?.priceVerified ? 'Equipo S/ ' + selected.price + '; envío aparte' : 'Por definir',
-      source: isTest ? 'verification_test' : 'province_quote',
+      source: isTest ? 'verification_test' : accessory && attrs.utm_source === 'tiktok' ? 'TikTok Ads' : 'province_quote',
       page_url: window.location.href,
       submitted_at: new Date().toISOString()
     };
