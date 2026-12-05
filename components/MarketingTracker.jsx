@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || '';
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || '';
+const TIKTOK_PIXEL_ID = 'DCA8T3JC77U7K0UGB64G';
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || '';
 const ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || 'AW-18345503163';
 const ADS_WHATSAPP_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_WHATSAPP_LABEL || 'KUGKCN7NrN4cELvT6KtE';
@@ -54,7 +55,39 @@ function loadScript(id, src) {
   document.head.appendChild(script);
 }
 
+function enableTikTokPixel() {
+  if (window.ttq) {
+    window.ttq.grantConsent?.();
+    return;
+  }
+
+  const pixel = window.ttq = [];
+  window.TiktokAnalyticsObject = 'ttq';
+  pixel.methods = [
+    'page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once',
+    'ready', 'alias', 'group', 'enableCookie', 'disableCookie', 'holdConsent',
+    'revokeConsent', 'grantConsent'
+  ];
+  pixel.setAndDefer = (queue, method) => {
+    queue[method] = (...args) => queue.push([method, ...args]);
+  };
+  pixel.methods.forEach(method => pixel.setAndDefer(pixel, method));
+  pixel.instance = (id) => {
+    const queue = pixel._i[id] || [];
+    pixel.methods.forEach(method => pixel.setAndDefer(queue, method));
+    return queue;
+  };
+  const sdkUrl = 'https://analytics.tiktok.com/i18n/pixel/events.js';
+  pixel._i = { [TIKTOK_PIXEL_ID]: [] };
+  pixel._i[TIKTOK_PIXEL_ID]._u = sdkUrl;
+  pixel._t = { [TIKTOK_PIXEL_ID]: Date.now() };
+  pixel._o = { [TIKTOK_PIXEL_ID]: {} };
+  loadScript('tnm-tiktok-pixel', `${sdkUrl}?sdkid=${TIKTOK_PIXEL_ID}&lib=ttq`);
+  pixel.page();
+}
+
 function enableMarketingScripts() {
+  enableTikTokPixel();
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function gtag(){ window.dataLayer.push(arguments); };
 
@@ -88,6 +121,7 @@ function enableMarketingScripts() {
 }
 
 function denyMarketingScripts() {
+  window.ttq?.revokeConsent?.();
   if (typeof window.gtag === 'function') {
     window.gtag('consent', 'update', {
       analytics_storage: 'denied',
@@ -177,6 +211,7 @@ export default function MarketingTracker() {
       };
 
       window.dataLayer.push({ event: 'lead_saved', ...payload });
+      window.ttq?.track?.('SubmitForm');
 
       if (gtag) {
         gtag('event', 'generate_lead', payload);
