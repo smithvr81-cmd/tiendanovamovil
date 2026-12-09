@@ -44,7 +44,7 @@ export default function ProvinceQuote({ products, accessory = false }) {
     submitting.current = true;
     setSaving(true);
     const price = selected?.priceVerified ? 'Precio del equipo: S/ ' + selected.price + '. Envío aparte.\n' : '';
-    const greeting = accessory ? 'Hola Tienda Nova Móvil. Quiero cotizar el THANKO Pocket con envío a provincia.' : 'Hola Tienda Móvil. Quiero cotizar un celular con envío a provincia.';
+    const greeting = accessory ? 'Hola, quisiera consultar el stock y el precio del THANKO Pocket.' : 'Hola Tienda Móvil. Quiero cotizar un celular con envío a provincia.';
     const message = greeting + '\nNombre: ' + name + '\nTeléfono: ' + phone + '\nEquipo: ' + product + '\n' + price + 'Ciudad / provincia: ' + city.trim() + '\nPor favor confirmen versión, stock, garantía, forma de pago, costo y plazo de envío por Shalom.';
     const isTest = /^PRUEBA NO CONTACTAR\b/i.test(name) && phone === '999999999';
     const leadId = crypto.randomUUID();
