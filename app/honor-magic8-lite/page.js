@@ -3,17 +3,21 @@ import ProvinceQuote from '../../components/ProvinceQuote';
 import AnalyticsConsent from '../../components/AnalyticsConsent';
 import styles from '../ofertas-provincia/provincia.module.css';
 
+const offer = {
+  id: 'honor-magic8-lite-256-negro',
+  name: 'HONOR Magic8 Lite 5G Dual SIM, 256 GB negro',
+  price: 1400,
+  priceVerified: true,
+  shippingIncludedVia: 'Shalom'
+};
+const products = [offer];
+const total = 'S/' + new Intl.NumberFormat('en-US').format(offer.price);
+
 export const metadata = {
-  title: 'HONOR Magic8 Lite 512 GB | Cotiza en Tienda Nova Móvil',
-  description: 'Cotiza el HONOR Magic8 Lite de 512 GB. Consulta precio, stock y entrega en Lima o provincias.',
+  title: 'HONOR Magic8 Lite 256 GB negro | Tienda Nova Móvil',
+  description: `HONOR Magic8 Lite 5G Dual SIM, 256 GB negro por ${total}, con envío incluido solo por Shalom a Lima y provincias.`,
   alternates: { canonical: '/honor-magic8-lite' }
 };
-
-const products = [{
-  id: 'honor-magic8-lite-512',
-  name: 'HONOR Magic8 Lite 512 GB',
-  priceVerified: false
-}];
 
 export default function HonorMagic8LitePage() {
   return <div className={styles.page}>
@@ -23,23 +27,15 @@ export default function HonorMagic8LitePage() {
       <a href="#cotizar">Cotizar</a>
     </header>
     <main>
-      <section className={styles.hero} style={{display:'flex',flexWrap:'wrap',alignItems:'center',gap:'24px',paddingBottom:'24px'}}>
-        <div style={{flex:'1 1 350px',minWidth:0}}>
-          <span className={styles.kicker}>HONOR · 512 GB</span>
-          <h1 style={{fontSize:'clamp(36px,7vw,64px)',margin:'12px 0'}}>HONOR Magic8 Lite</h1>
-          <p style={{margin:'0 0 20px'}}>512 GB de almacenamiento, pantalla AMOLED de 6.79″ y batería de 8300 mAh (capacidad típica).</p>
-          <a className={styles.primary} href="#cotizar">Cotizar este HONOR por WhatsApp</a>
-          <div className={styles.benefits} style={{marginTop:'16px'}}>
-            <span>Consulta precio y stock</span><span>Entrega en Lima y provincias</span>
-          </div>
-        </div>
-        <figure style={{margin:0,flex:'0 1 320px',width:'100%',maxWidth:'100%'}}>
-          <img src="https://i.ytimg.com/vi/lsrppVZ3p6A/hqdefault.jpg" alt="Vista previa del video del HONOR Magic8 Lite de Tienda Nova Móvil" width="480" height="360" style={{display:'block',width:'100%',height:'auto',borderRadius:'16px'}} decoding="async" />
-        </figure>
+      <section className={styles.hero} style={{paddingBottom:'24px'}}>
+        <span className={styles.kicker}>Oferta por esta ocasión · 5G · Dual SIM</span>
+        <h1 style={{fontSize:'clamp(32px,7vw,60px)',margin:'12px 0'}}>HONOR Magic8 Lite 256 GB negro</h1>
+        <p style={{fontSize:'1.4rem',margin:'0 0 20px'}}><strong>{total}</strong> con envío incluido <strong>solo por Shalom</strong> a Lima y provincias.</p>
+        <a className={styles.primary} href="#cotizar">Consultar stock por WhatsApp</a>
       </section>
       <section id="cotizar" className={styles.quote} aria-labelledby="quote-title">
-        <h2 id="quote-title">Cotiza el HONOR Magic8 Lite de 512 GB</h2>
-        <p>Indícanos tu distrito si estás en Lima, o tu ciudad si estás en provincia. Confirmamos precio, stock, garantía y costo y plazo de envío antes del pago.</p>
+        <h2 id="quote-title">Cotiza el HONOR Magic8 Lite de 256 GB</h2>
+        <p>Indica tu distrito o ciudad. Antes de pagar, confirma con nosotros el stock, la agencia Shalom y el plazo de entrega.</p>
         <ProvinceQuote products={products} />
       </section>
     </main>
