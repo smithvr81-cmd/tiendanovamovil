@@ -14,6 +14,8 @@ export default function ProvinceQuote({ products, accessory = false }) {
   const submitting = useRef(false);
   const savedLeadId = useRef('');
   const selected = products.find(p => p.name === product);
+  const shalomOffer = selected?.priceVerified === true && selected?.shippingIncludedVia === 'Shalom';
+  const singleOffer = products.length === 1 && products[0]?.shippingIncludedVia === 'Shalom';
   useEffect(() => {
     const selectFromHash = () => {
       const match = products.find(p => window.location.hash === '#cotizar-' + p.id);
@@ -37,15 +39,19 @@ export default function ProvinceQuote({ products, accessory = false }) {
       return;
     }
     phoneInput?.setCustomValidity('');
-    if (!name || !city.trim() || /\[ciudad\]/i.test(city) || !product.trim()) {
-      setStatus('Completa tu nombre y ciudad para continuar.');
+    if (!name || !city.trim() || /\[ciudad\]/i.test(city) || (shalomOffer && /\[distrito\]/i.test(city)) || !product.trim() || (singleOffer && !selected)) {
+      setStatus(shalomOffer ? 'Completa tu nombre y el distrito o ciudad de entrega.' : 'Completa tu nombre y ciudad para continuar.');
       return;
     }
     submitting.current = true;
     setSaving(true);
-    const price = selected?.priceVerified ? 'Precio del equipo: S/ ' + selected.price + '. Envío aparte.\n' : '';
-    const greeting = accessory ? 'Hola, quisiera consultar el stock y el precio del THANKO Pocket.' : 'Hola Tienda Móvil. Quiero cotizar un celular con envío a provincia.';
-    const message = greeting + '\nNombre: ' + name + '\nTeléfono: ' + phone + '\nEquipo: ' + product + '\n' + price + 'Ciudad / provincia: ' + city.trim() + '\nPor favor confirmen versión, stock, garantía, forma de pago, costo y plazo de envío por Shalom.';
+    const price = selected?.priceVerified
+      ? 'Precio ' + (shalomOffer ? 'de la oferta: S/ ' + selected.price + ' con envío por Shalom incluido.' : 'del equipo: S/ ' + selected.price + '. Envío aparte.') + '\n'
+      : '';
+    const greeting = shalomOffer ? 'Hola, Tienda Nova Móvil. Quiero consultar esta oferta.' : accessory ? 'Hola, quisiera consultar el stock y el precio del THANKO Pocket.' : 'Hola Tienda Móvil. Quiero cotizar un celular con envío a provincia.';
+    const message = greeting + '\nNombre: ' + name + '\nTeléfono: ' + phone + '\nEquipo: ' + product + '\n' + price +
+      (shalomOffer ? 'Distrito o ciudad de entrega: ' : 'Ciudad / provincia: ') + city.trim() +
+      (shalomOffer ? '\n¿Me confirman stock, agencia Shalom, plazo, garantía y forma de pago?' : '\nPor favor confirmen versión, stock, garantía, forma de pago, costo y plazo de envío por Shalom.');
     const isTest = /^PRUEBA NO CONTACTAR\b/i.test(name) && phone === '999999999';
     const leadId = crypto.randomUUID();
     const whatsappUrl = 'https://wa.me/51935748390?text=' + encodeURIComponent(message);
@@ -54,7 +60,7 @@ export default function ProvinceQuote({ products, accessory = false }) {
     const payload = {
       ...(isTest ? {} : attrs), name, phone, lead_id: leadId,
       interest: product + ' | Destino: ' + city.trim(),
-      budget: selected?.priceVerified ? 'Equipo S/ ' + selected.price + '; envío aparte' : 'Por definir',
+      budget: selected?.priceVerified ? (shalomOffer ? 'S/ ' + selected.price + '; incluye envío por Shalom' : 'Equipo S/ ' + selected.price + '; envío aparte') : 'Por definir',
       source: isTest ? 'verification_test' : accessory && attrs.utm_source === 'tiktok' ? 'TikTok Ads' : 'province_quote',
       page_url: window.location.href,
       submitted_at: new Date().toISOString()
@@ -98,10 +104,10 @@ export default function ProvinceQuote({ products, accessory = false }) {
   return <div id="contacto" className={styles.formWrap}><form className={styles.form} onSubmit={submit} data-lead-capture="managed">
     <label>Nombre<input name="name" autoComplete="name" required maxLength={120}/></label>
     <label>Celular peruano<input name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={30} onChange={event => event.currentTarget.setCustomValidity('')} placeholder="Ej. 935 748 390" aria-describedby="phone-help"/></label>
-    <label>Ciudad / provincia<input name="city" value={city} onChange={e => setCity(e.target.value)} required maxLength={80} autoComplete="address-level2"/></label>
-    <label>Equipo<select value={product} onChange={e => setProduct(e.target.value)}>{products.map(p => <option key={p.id}>{p.name}</option>)}<option>Quiero una recomendación</option></select></label>
+    <label>{shalomOffer ? 'Distrito o ciudad de entrega' : 'Ciudad / provincia'}<input name="city" value={city} onChange={e => setCity(e.target.value)} required maxLength={80} autoComplete="address-level2"/></label>
+    <label>Equipo<select value={product} onChange={e => setProduct(e.target.value)}>{products.map(p => <option key={p.id}>{p.name}</option>)}{!singleOffer && <option>Quiero una recomendación</option>}</select></label>
     <p id="phone-help" className={styles.formNote}>Puedes escribir tu celular con +51, espacios o guiones.</p>
-    {selected?.priceVerified && <p className={styles.formNote}>Precio del equipo: {new Intl.NumberFormat('es-PE', {style:'currency',currency:'PEN',minimumFractionDigits:0,maximumFractionDigits:2}).format(selected.price)}. Envío aparte según destino. Confirma stock y entrega con el asesor.</p>}
+    {selected?.priceVerified && <p className={styles.formNote}>{shalomOffer ? 'Total de la oferta: ' : 'Precio del equipo: '} {new Intl.NumberFormat('es-PE', {style:'currency',currency:'PEN',minimumFractionDigits:0,maximumFractionDigits:2}).format(selected.price)}. {shalomOffer ? 'Envío incluido solo por Shalom. Confirma stock y agencia con el asesor.' : 'Envío aparte según destino. Confirma stock y entrega con el asesor.'}</p>}
     <p className={styles.formNote}>Solo necesitamos tu nombre, celular y ciudad. Coordinamos distrito y entrega por WhatsApp. Usaremos estos datos para atender tu solicitud. <a href="/privacidad">Política de privacidad.</a></p>
     <p className={styles.formNote}>1. Completa y guarda tu solicitud. 2. En WhatsApp, toca Enviar. Abrir WhatsApp no envía el mensaje automáticamente.</p>
     <button className={styles.primary} type="submit" disabled={saving || submitted}>{saving ? 'Guardando solicitud…' : submitted ? (whatsappLink || verification?.saved ? 'Solicitud guardada' : 'Guardado no confirmado') : 'Guardar y abrir WhatsApp →'}</button>
