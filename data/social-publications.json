@@ -882,7 +882,10 @@
       },
       "notification": {
         "original_room_delivery": "not_sent_no_chat_write_tool_available",
-        "blocker_notice_prepared_at": "2026-12-13T01:01:50Z"
+        "blocker_notice_prepared_at": "2026-12-13T01:01:50Z",
+        "current_run_notice_issued_at": "2026-12-13T01:01:50Z",
+        "current_run_notice_channel": "current task response; original room delivery unavailable",
+        "suppress_repeated_notice_for_unchanged_blockers": true
       },
       "notes": "No new upload, no retry, no spend, no changes to sharing or social profiles. Do not reuse V1 or prior initial eligible IDs. No signed media URL or connection token is stored."
     }
