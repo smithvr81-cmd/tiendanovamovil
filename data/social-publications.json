@@ -644,6 +644,247 @@
       "last_update": "2026-11-11T00:37:06.397Z",
       "reconciled_from": "Upload-Post completed request and history; exact Drive filename/model and media size match",
       "notes": "Existing request covered Facebook, Instagram and TikTok only. YouTube not part of this request; no new upload performed. Source filename lacks PUBLICAR_ prefix."
+    },
+    "1vx26VSO8WSX2IgoSiyYjmQuMns60jaPP": {
+      "name": "2026-11-26_Nova_Movil_Moto_G77_5G_v1.mp4",
+      "drive_id": "1vx26VSO8WSX2IgoSiyYjmQuMns60jaPP",
+      "status": "completed",
+      "request_id": "e55f3761-315a-4b41-b1df-67f16bf11045",
+      "job_id": "4b904e28c0b14c1a8eddbd477f4af56e",
+      "requested_platforms": [
+        "youtube",
+        "facebook",
+        "instagram",
+        "tiktok"
+      ],
+      "published_platforms": [
+        "youtube",
+        "facebook",
+        "instagram",
+        "tiktok"
+      ],
+      "results": [
+        {
+          "platform": "youtube",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.youtube.com/watch?v=-_Ivcq3r-DE",
+          "platform_post_id": "-_Ivcq3r-DE",
+          "upload_timestamp": "2026-11-26T16:00:55.756Z",
+          "error_message": null,
+          "error_code": null
+        },
+        {
+          "platform": "facebook",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.facebook.com/reel/3923753304429130",
+          "platform_post_id": "3923753304429130",
+          "upload_timestamp": "2026-11-26T16:01:00.740Z",
+          "error_message": null,
+          "error_code": null
+        },
+        {
+          "platform": "instagram",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.instagram.com/reel/DgNfEXKCMaA/",
+          "platform_post_id": "17981293524158526",
+          "upload_timestamp": "2026-11-26T16:01:25.045Z",
+          "error_message": null,
+          "error_code": null
+        },
+        {
+          "platform": "tiktok",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.tiktok.com/@tiendanovamovil1/video/7712510768754937096",
+          "platform_post_id": "7712510768754937096",
+          "upload_timestamp": "2026-11-26T16:02:03.248Z",
+          "error_message": null,
+          "error_code": null
+        }
+      ],
+      "last_update": "2026-12-13T01:01:50Z",
+      "reconciled_from": "Existing completed Upload-Post history and get_status; exact Drive filename/model and byte-size match. No upload performed in this run.",
+      "media_size_bytes": 4506778,
+      "notes": "Historical publication predates the reactivated three-network approval workflow; recording it does not authorize reuse."
+    },
+    "1tJC9N6Ts42MyDdojjAV7bO_purZeEIBm": {
+      "name": "2026-11-25_MEMO_DLA2_Nova_Movil_Final.mp4",
+      "drive_id": "1tJC9N6Ts42MyDdojjAV7bO_purZeEIBm",
+      "status": "completed",
+      "request_id": "adea1e44c89b4bbd9e23bc136c33931a",
+      "job_id": "1b0131fd5fd24536aa054e48f31b2fe9",
+      "requested_platforms": [
+        "youtube",
+        "facebook",
+        "tiktok",
+        "instagram"
+      ],
+      "published_platforms": [
+        "youtube",
+        "facebook",
+        "tiktok",
+        "instagram"
+      ],
+      "results": [
+        {
+          "platform": "youtube",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.youtube.com/watch?v=ngSSgam7oa8",
+          "platform_post_id": "ngSSgam7oa8",
+          "upload_timestamp": "2026-11-25T14:34:11.801Z",
+          "error_message": null,
+          "error_code": null
+        },
+        {
+          "platform": "facebook",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.facebook.com/reel/1736213571357740",
+          "platform_post_id": "1736213571357740",
+          "upload_timestamp": "2026-11-25T14:34:20.415Z",
+          "error_message": null,
+          "error_code": null
+        },
+        {
+          "platform": "tiktok",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.tiktok.com/@tiendanovamovil1/video/7712117379714567432",
+          "platform_post_id": "7712117379714567432",
+          "upload_timestamp": "2026-11-25T14:35:22.100Z",
+          "error_message": null,
+          "error_code": null
+        },
+        {
+          "platform": "instagram",
+          "status": "completed",
+          "success": true,
+          "url": "https://www.instagram.com/reel/DgKwdcXT-iV/",
+          "platform_post_id": "18040683038885761",
+          "upload_timestamp": "2026-11-25T14:35:42.683Z",
+          "error_message": null,
+          "error_code": null
+        }
+      ],
+      "last_update": "2026-12-13T01:01:50Z",
+      "reconciled_from": "Existing completed Upload-Post history and get_status; exact Drive filename/model and byte-size match. No upload performed in this run.",
+      "media_size_bytes": 3959491,
+      "notes": "Historical publication predates the reactivated three-network approval workflow; recording it does not authorize reuse."
+    },
+    "17-aZYMBd0GSqZAkJUeueR44dlBDHBA3T": {
+      "drive_id": "17-aZYMBd0GSqZAkJUeueR44dlBDHBA3T",
+      "name": "Nova_Movil_Galaxy_A57_256GB_Reel_V2.mp4",
+      "version": "V2",
+      "md5_checksum": "8cbd939149a8a902add08ddb0d5c22e3",
+      "sha256_checksum": "8702e21e7fd528192c80f00b47d400e5237652d71b17594b14eb2a5eae670c40",
+      "media_size_bytes": 1206048,
+      "status": "blocked",
+      "requested_platforms": [
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "published_platforms": [],
+      "request_id": null,
+      "job_id": null,
+      "submission_attempted": false,
+      "checked_at": "2026-12-13T01:01:50Z",
+      "last_update": "2026-12-13T01:01:50Z",
+      "approvals": {
+        "source_room_id": "6ad0f199b8b88190a9132c9661a19c6c",
+        "production_message_id": "Sentinel_6dd488929b8c8191bcfff796157b0992",
+        "final_shown_message_id": "Sentinel_14d6ae2f86b08191863aa89a58bec04c",
+        "publication_selector_message_id": "Sentinel_c891bed4a9bc8191b25b93ef2c61fbfc",
+        "publication_message_id": "Sentinel_4b2c4f334f2c8191ad6bf1a5d27fbafc",
+        "publication_text": "Sí, publícalo en las tres",
+        "approved_date_local": "2026-12-12",
+        "timezone": "America/Lima",
+        "scheduled_time_local": "19:00",
+        "platforms": [
+          "instagram",
+          "facebook",
+          "tiktok"
+        ],
+        "verification": "Exact approvals and final file identity supplied in current owner instruction. Personal-context search found continued approval and no later pause, but returned assistant summaries rather than the full original room transcript.",
+        "first_submission_after_approved_date_requires_confirmation": true
+      },
+      "caption": "¿Te falta espacio para fotos y videos? Galaxy A57 5G, 256 GB, azul oscuro. Escribe A57 y tu distrito al WhatsApp 935 748 390 de Nova Móvil para consultar stock.\n\nVoz generada con IA.\n\nFoto base: “Galaxy A57 back.jpg”, Maksdroider / Wikimedia Commons (CC BY 4.0). Cambios: recorte y zoom. Original: https://commons.wikimedia.org/wiki/File:Galaxy_A57_back.jpg · Licencia: https://creativecommons.org/licenses/by/4.0/",
+      "caption_mapping": {
+        "title": "full caption",
+        "description": "full caption",
+        "tiktokTitle": "full caption"
+      },
+      "license": {
+        "author": "Maksdroider",
+        "source": "https://commons.wikimedia.org/wiki/File:Galaxy_A57_back.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "recorte y zoom",
+        "voice": "IA",
+        "user_supplied_reference_video_used": false
+      },
+      "results": [
+        {
+          "platform": "instagram",
+          "status": "blocked",
+          "success": false,
+          "url": null,
+          "attempted": false,
+          "error_code": "ai_label_connector_support_unverified",
+          "error_message": "Connected handle tiendanovamovil is active. Available upload_video schema has no explicitly documented Instagram AI-disclosure field. Official SDK/source supports instagramIsAiGenerated, but deployed connector version and native-label application could not be verified. Do not publish without verified support or native-app label verification."
+        },
+        {
+          "platform": "facebook",
+          "status": "blocked",
+          "success": false,
+          "url": null,
+          "attempted": false,
+          "page_id": "1426828690503304",
+          "error_code": "ai_label_connector_support_unverified",
+          "error_message": "Exact commercial page verified. REST API documents facebook_is_ai_generated and official SDK maps facebookIsAiGenerated, but available connector schema does not explicitly expose it and deployed support could not be verified. Generic AI flag does not set the Facebook native label."
+        },
+        {
+          "platform": "tiktok",
+          "status": "blocked",
+          "success": false,
+          "url": null,
+          "attempted": false,
+          "error_code": "platform_activation_unverified",
+          "error_message": "default social_accounts shows handle tiendanovamovil1 and PUBLIC_TO_EVERYONE is allowed, but profile.platforms contains only facebook and instagram. No upload attempted; confirm/reconnect this exact TikTok account in default before sending."
+        }
+      ],
+      "preflight": {
+        "registry_read": true,
+        "history_total": 64,
+        "history_in_progress_count": 0,
+        "scheduled_posts_count": 0,
+        "matching_a57_history_count": 0,
+        "drive_parent_verified": true,
+        "drive_md5_verified": true,
+        "plan": "Basic",
+        "api_token_valid": true,
+        "auto_upgrade_enabled": false,
+        "active_platforms": [
+          "facebook",
+          "instagram"
+        ],
+        "tiktok_public_privacy_allowed": true,
+        "no_browser_used": true
+      },
+      "required_next_actions": {
+        "instagram": "Verify deployed connector mapping/native AI info label before publishing.",
+        "facebook": "Verify deployed facebook_is_ai_generated mapping/native AI info label before publishing.",
+        "tiktok": "Confirm/reconnect @tiendanovamovil1 in profile default; recheck active platform and direct public posting."
+      },
+      "notification": {
+        "original_room_delivery": "not_sent_no_chat_write_tool_available",
+        "blocker_notice_prepared_at": "2026-12-13T01:01:50Z"
+      },
+      "notes": "No new upload, no retry, no spend, no changes to sharing or social profiles. Do not reuse V1 or prior initial eligible IDs. No signed media URL or connection token is stored."
     }
   },
   "automation": {
